@@ -1,0 +1,6 @@
+name: asof
+version: "1.0"
+profile: asof
+models:
+  asof:
+    +materialized: view

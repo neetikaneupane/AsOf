@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: raw
+    tables:
+      - name: heart_rate
+models:
+  - name: heart_rate_history
+    columns:
+      - name: reading_id
+        data_tests: [not_null]
+      - name: recorded_at
+        data_tests: [not_null]
