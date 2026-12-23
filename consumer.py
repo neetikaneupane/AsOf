@@ -1,10 +1,15 @@
+import os
 import psycopg
 from confluent_kafka import Consumer
 from store import DSN, handle
 
-consumer = Consumer({"bootstrap.servers": "localhost:9092", "group.id": "asof",
+TOPIC = os.getenv("TOPIC", "heart_rate")
+
+consumer = Consumer({"bootstrap.servers": os.getenv("BOOTSTRAP", "localhost:9092"),
+                     "group.id": os.getenv("GROUP", "asof"),
+                     "session.timeout.ms": 6000,  # notice a dead consumer quickly
                      "auto.offset.reset": "earliest", "enable.auto.commit": False})
-consumer.subscribe(["heart_rate"])
+consumer.subscribe([TOPIC])
 print("consuming, Ctrl+C to stop")
 try:
     with psycopg.connect(DSN) as conn:
